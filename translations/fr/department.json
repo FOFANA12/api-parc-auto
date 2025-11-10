@@ -1,0 +1,28 @@
+{
+ "create_success": "Le département a été créé avec succès.",
+ "update_success": "Le département a été modifié avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom du département est requis.",
+   "max_length": "Le nom du département ne peut pas dépasser 100 caractères.",
+   "exists_in_region": "Un département avec ce nom existe déjà."
+  },
+  "region": {
+   "required": "La région est requise.",
+   "not_found": "La région spécifiée est introuvable."
+  },
+  "latitude": {
+   "invalid": "La latitude n'est pas valide."
+  },
+  "longitude": {
+   "invalid": "La longitude n'est pas valide."
+  },
+  "param_id": {
+   "invalid": "L'ID du département est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des départements à supprimer sont requis.",
+   "invalid": "Le format des ID des départements à supprimer est invalide."
+  }
+ }
+}

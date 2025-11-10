@@ -1,0 +1,32 @@
+{
+ "create_success": "La commune a été créée avec succès.",
+ "update_success": "La commune a été modifiée avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom est requis.",
+   "max_length": "Le nom ne peut pas dépasser 100 caractères.",
+   "exists_in_department": "Une commune avec ce nom existe déjà."
+  },
+  "region": {
+   "required": "La région est requise.",
+   "not_found": "La région spécifiée est introuvable."
+  },
+  "department": {
+   "required": "Le département est requise.",
+   "not_found": "Le département spécifié est introuvable."
+  },
+  "latitude": {
+   "invalid": "La latitude n'est pas valide."
+  },
+  "longitude": {
+   "invalid": "La longitude n'est pas valide."
+  },
+  "param_id": {
+   "invalid": "L'ID de la municipalité est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des municipalités à supprimer sont requis.",
+   "invalid": "Le format des ID des municipalités à supprimer est invalide."
+  }
+ }
+}

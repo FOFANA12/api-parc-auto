@@ -1,0 +1,25 @@
+{
+ "create_success": "L'enregistrement s'est terminé avec succès.",
+ "update_success": "Le participant de la mission a été mis à jour avec succès.",
+ "validation": {
+  "items": {
+   "required": "Au moins un participant requis.",
+   "uuid": {
+    "required": "L'identifiant du participant est requis. Ligne {{line}}.",
+    "not_found": "L'identifiant du participant spécifié n'existe. Ligne {{line}}."
+   },
+   "mission_fee": {
+    "required": "Les frais de mission sont requis. Ligne {{line}}.",
+    "invalid": "Les frais de mission doivent être un nombre supérieur à 0. Ligne {{line}}."
+   }
+  },
+  "param_id": {
+   "invalid": "L'ID du participant fourni est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des participants à supprimer sont requis.",
+   "invalid": "Le format des ID des participants à supprimer est invalide.",
+   "not_found": "Certains des ID des participants à supprimer sont introuvables."
+  }
+ }
+}

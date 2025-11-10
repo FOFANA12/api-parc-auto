@@ -1,0 +1,22 @@
+{
+ "create_success": "Le type de carburant a été créé avec succès.",
+ "update_success": "Le type de carburant a été modifié avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom du type de carburant est requis.",
+   "max_length": "Le nom du type de carburant ne peut pas dépasser 50 caractères.",
+   "exists": "Un type de carburant avec ce nom existe déjà."
+  },
+  "unit_price": {
+   "required": "Le prix unitaire est requis.",
+   "invalid": "Le prix unitaire doit être un nombre strictement supérieur à 0."
+  },
+  "param_id": {
+   "invalid": "L'ID du type de carburant est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des types de carburant à supprimer sont requis.",
+   "invalid": "Le format des ID des types de carburant à supprimer est invalide."
+  }
+ }
+}

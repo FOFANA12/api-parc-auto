@@ -1,0 +1,584 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  IN_USE
+  UNDER_MAINTENANCE
+  OUT_OF_SERVICE
+  RETIRED
+}
+
+model Token {
+  id          Int      @id @default(autoincrement())
+  identifiant String   @unique @db.VarChar(40)
+  userId      Int      @map("user_id")
+  expireAt    DateTime @default(now()) @map("expire_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @map("updated_at")
+  createdBy   String?  @map("created_by") @db.VarChar(36)
+
+  @@index([identifiant])
+  @@map("tokens")
+}
+
+model User {
+  id                 Int                 @id @default(autoincrement())
+  uuid               String              @unique @default(uuid()) @db.Char(36)
+  name               String              @db.VarChar(100)
+  email              String?             @unique @db.VarChar(100)
+  lang               String              @default("fr") @db.Char(2)
+  phone              String              @unique @db.VarChar(20)
+  status             Boolean             @default(true)
+  password           String?             @db.VarChar(255)
+  photo              String?             @db.VarChar(255)
+  resetToken         String?             @map("reset_token") @db.VarChar(100)
+  resetTokenExpiry   DateTime?           @map("reset_token_expiry")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @default(now()) @map("updated_at")
+  createdBy          String?             @map("created_by") @db.VarChar(36)
+  updatedBy          String?             @map("updated_by") @db.VarChar(36)
+  roleUuid           String?             @map("role_uuid") @db.Char(36)
+  role               Role?               @relation(fields: [roleUuid], references: [uuid], onDelete: Restrict)
+  employee           Employee?
+  assignmentRequests AssignmentRequest[]
+
+  @@map("users")
+}
+
+model Employee {
+  id                   Int                  @id @default(autoincrement())
+  uuid                 String               @unique @default(uuid()) @db.Char(36)
+  jobTitle             String?              @map("job_title") @db.VarChar(50)
+  organizationUnitUuid String               @map("organization_unit_uuid") @db.Char(36)
+  organizationUnit     OrganizationUnit     @relation(fields: [organizationUnitUuid], references: [uuid], onDelete: Restrict)
+  userUuid             String               @unique @map("user_uuid") @db.Char(36)
+  user                 User                 @relation(fields: [userUuid], references: [uuid], onDelete: Cascade)
+  floor                String?              @db.VarChar(10)
+  office               String?              @db.VarChar(20)
+  canLoggedIn          Boolean              @default(false) @map("can_logged_in")
+  sssignmentRequests   AssignmentRequest[]
+  chiefMissions        Mission[]            @relation("ChiefMission")
+  missionParticipants  MissionParticipant[]
+
+  @@map("employees")
+}
+
+model OrganizationUnit {
+  id                 Int                 @id @default(autoincrement())
+  uuid               String              @unique @default(uuid()) @db.Char(36)
+  abbreviation       String              @unique @db.VarChar(100)
+  name               String              @db.VarChar(100)
+  parentUuid         String?             @map("parent_uuid") @db.Char(36)
+  parent             OrganizationUnit?   @relation("ParentUnit", fields: [parentUuid], references: [uuid], onDelete: Restrict)
+  children           OrganizationUnit[]  @relation("ParentUnit")
+  regionUuid         String?             @map("region_uuid") @db.Char(36)
+  region             Region?             @relation(fields: [regionUuid], references: [uuid], onDelete: Restrict)
+  departmentUuid     String?             @map("department_uuid") @db.Char(36)
+  department         Department?         @relation(fields: [departmentUuid], references: [uuid], onDelete: Restrict)
+  municipalityUuid   String?             @map("municipality_uuid") @db.Char(36)
+  municipality       Municipality?       @relation(fields: [municipalityUuid], references: [uuid], onDelete: Restrict)
+  status             Boolean             @default(true)
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @default(now()) @map("updated_at")
+  createdBy          String?             @map("created_by") @db.VarChar(36)
+  updatedBy          String?             @map("updated_by") @db.VarChar(36)
+  employees          Employee[]
+  vehicles           Vehicle[]
+  assignmentRequests AssignmentRequest[]
+  missions           Mission[]
+
+  @@index([uuid])
+  @@map("organization_units")
+}
+
+model Role {
+  id              Int              @id @default(autoincrement())
+  uuid            String           @unique @default(uuid()) @db.Char(36)
+  name            String           @unique @db.VarChar(50)
+  description     String?          @db.VarChar(255)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @default(now()) @map("updated_at")
+  createdBy       String?          @map("created_by") @db.VarChar(36)
+  updatedBy       String?          @map("updated_by") @db.VarChar(36)
+  rolePermissions RolePermission[]
+  users           User[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          Int              @id @default(autoincrement())
+  uuid        String           @unique @default(uuid()) @db.Char(36)
+  name        String           @unique @db.VarChar(50)
+  category    String           @db.VarChar(50)
+  description String           @db.VarChar(100)
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model Supplier {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid()) @db.Char(36)
+  name      String    @unique @db.VarChar(100)
+  taxId     String?   @unique @map("tax_id") @db.VarChar(50) // NIF
+  email     String?   @db.VarChar(100)
+  phone     String?   @db.VarChar(20)
+  address   String?   @db.VarChar(255)
+  status    Boolean   @default(true)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @map("updated_at")
+  createdBy String?   @map("created_by") @db.VarChar(36)
+  updatedBy String?   @map("updated_by") @db.VarChar(36)
+  vehicles  Vehicle[]
+
+  @@map("suppliers")
+}
+
+model VehicleBrand {
+  id        Int            @id @default(autoincrement())
+  uuid      String         @unique @default(uuid()) @db.Char(36)
+  name      String         @unique @db.VarChar(50)
+  status    Boolean        @default(true)
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @default(now()) @map("updated_at")
+  createdBy String?        @map("created_by") @db.VarChar(36)
+  updatedBy String?        @map("updated_by") @db.VarChar(36)
+  models    VehicleModel[]
+  vehicles  Vehicle[]
+
+  @@map("vehicle_brands")
+}
+
+model VehicleModel {
+  id        Int          @id @default(autoincrement())
+  uuid      String       @unique @default(uuid()) @db.Char(36)
+  name      String       @unique @db.VarChar(50)
+  brandUuid String       @map("brand_uuid") @db.Char(36)
+  brand     VehicleBrand @relation(fields: [brandUuid], references: [uuid], onDelete: Restrict)
+  status    Boolean      @default(true)
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @default(now()) @map("updated_at")
+  createdBy String?      @map("created_by") @db.VarChar(36)
+  updatedBy String?      @map("updated_by") @db.VarChar(36)
+  vehicles  Vehicle[]
+
+  @@index([uuid, brandUuid, name])
+  @@map("vehicle_models")
+}
+
+model FuelType {
+  id        Int      @id @default(autoincrement())
+  uuid      String   @unique @default(uuid()) @db.Char(36)
+  name      String   @unique @db.VarChar(50)
+  unitPrice Float?   @map("unit_price")
+  status    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+  createdBy String?  @map("created_by") @db.VarChar(36)
+  updatedBy String?  @map("updated_by") @db.VarChar(36)
+
+  vehicles    Vehicle[]
+  MissionFuel MissionFuel[]
+
+  @@map("fuel_types")
+}
+
+model VehicleState {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid()) @db.Char(36)
+  name      String    @unique @db.VarChar(50)
+  status    Boolean   @default(true)
+  colorCode String    @map("color_code") @db.VarChar(7)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @map("updated_at")
+  createdBy String?   @map("created_by") @db.VarChar(36)
+  updatedBy String?   @map("updated_by") @db.VarChar(36)
+  vehicles  Vehicle[]
+
+  @@index([uuid])
+  @@map("vehicle_states")
+}
+
+model Vehicle {
+  id                       Int                       @id @default(autoincrement())
+  uuid                     String                    @unique @default(uuid()) @db.Char(36)
+  brandUuid                String                    @map("brand_uuid") @db.Char(36)
+  brand                    VehicleBrand              @relation(fields: [brandUuid], references: [uuid], onDelete: Restrict)
+  modelUuid                String                    @map("model_uuid") @db.Char(36)
+  model                    VehicleModel              @relation(fields: [modelUuid], references: [uuid], onDelete: Restrict)
+  fuelTypeUuid             String                    @map("fuel_type_uuid") @db.Char(36)
+  fuelType                 FuelType                  @relation(fields: [fuelTypeUuid], references: [uuid], onDelete: Restrict)
+  stateUuid                String                    @map("state_uuid") @db.Char(36)
+  state                    VehicleState              @relation(fields: [stateUuid], references: [uuid], onDelete: Restrict)
+  year                     Int?
+  licensePlate             String                    @unique @map("license_plate") @db.VarChar(20)
+  vin                      String?                   @unique @db.Char(17)
+  mileage                  Int?
+  acquisitionDate          DateTime?                 @map("acquisition_date")
+  status                   VehicleStatus             @default(AVAILABLE)
+  supplierUuid             String?                   @map("supplier_uuid") @db.Char(36)
+  supplier                 Supplier?                 @relation(fields: [supplierUuid], references: [uuid], onDelete: Restrict)
+  vehicleTypeUuid          String?                   @map("vehicle_type_uuid") @db.Char(36)
+  vehicleType              VehicleType?              @relation(fields: [vehicleTypeUuid], references: [uuid], onDelete: SetNull)
+  fundingSourceUuid        String?                   @map("founding_source_uuid") @db.Char(36)
+  fundingSource            FundingSource?            @relation(fields: [fundingSourceUuid], references: [uuid], onDelete: SetNull)
+  organizationUnitUuid     String?                   @map("organization_unit_uuid") @db.Char(36)
+  organizationUnit         OrganizationUnit?         @relation(fields: [organizationUnitUuid], references: [uuid], onDelete: SetNull)
+  createdAt                DateTime                  @default(now()) @map("created_at")
+  updatedAt                DateTime                  @default(now()) @map("updated_at")
+  createdBy                String?                   @map("created_by") @db.VarChar(36)
+  updatedBy                String?                   @map("updated_by") @db.VarChar(36)
+  assignmentRequests       AssignmentRequest[]
+  documents                Document[]
+  maintenanceSchedules     MaintenanceSchedule[]
+  maintenanceInterventions MaintenanceIntervention[]
+  missionVehicles          MissionVehicle[]
+  vehicleAttachments       VehicleAttachment[]
+
+  @@map("vehicles")
+}
+
+model VehicleAttachment {
+  id          Int      @id @default(autoincrement())
+  uuid        String   @unique @default(uuid()) @db.Char(36)
+  vehicleUuid String   @map("vehicle_uuid") @db.Char(36)
+  vehicle     Vehicle  @relation(fields: [vehicleUuid], references: [uuid], onDelete: Cascade)
+  fileId      String   @map("file_id") @db.VarChar(100)
+  fileName    String   @map("file_name") @db.VarChar(255)
+  mimeType    String?  @map("mime_type") @db.VarChar(100)
+  size        Float?
+  uploadedAt  DateTime @default(now()) @map("uploaded_at")
+  uploadedBy  String?  @map("uploaded_by") @db.VarChar(36)
+
+  @@map("attachments")
+}
+
+enum AssignmentRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model AssignmentRequest {
+  id                   Int                     @id @default(autoincrement())
+  uuid                 String                  @unique @default(uuid()) @db.Char(36)
+  reference            String?                 @unique @db.Char(100)
+  employeeUuid         String                  @map("employee_uuid") @db.Char(36)
+  employee             Employee                @relation(fields: [employeeUuid], references: [uuid], onDelete: Restrict)
+  vehicleUuid          String                  @map("vehicle_uuid") @db.Char(36)
+  vehicle              Vehicle                 @relation(fields: [vehicleUuid], references: [uuid], onDelete: Cascade)
+  organizationUnitUuid String                  @map("organization_unit_uuid") @db.Char(36)
+  organizationUnit     OrganizationUnit        @relation(fields: [organizationUnitUuid], references: [uuid], onDelete: Restrict)
+  startDate            DateTime?               @map("start_date")
+  endDate              DateTime?               @map("end_date")
+  status               AssignmentRequestStatus @default(PENDING) // PENDING, APPROVED, REJECTED
+  reason               String?                 @db.VarChar(500)
+  requestDate          DateTime                @map("request_date")
+
+  processedByUuid   String?   @map("processed_by_uuid") @db.VarChar(36)
+  processedBy       User?     @relation(fields: [processedByUuid], references: [uuid], onDelete: Restrict)
+  processedAt       DateTime? @map("processed_at")
+  processedComments String?   @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+  createdBy String?  @map("created_by") @db.VarChar(36)
+  updatedBy String?  @map("updated_by") @db.VarChar(36)
+
+  @@map("assignment_requests")
+}
+
+model MaintenanceType {
+  id                       Int                       @id @default(autoincrement())
+  uuid                     String                    @unique @default(uuid()) @db.Char(36)
+  name                     String                    @unique @db.VarChar(50)
+  status                   Boolean                   @default(true)
+  createdAt                DateTime                  @default(now()) @map("created_at")
+  updatedAt                DateTime                  @default(now()) @map("updated_at")
+  createdBy                String?                   @map("created_by") @db.VarChar(36)
+  updatedBy                String?                   @map("updated_by") @db.VarChar(36)
+  maintenanceSchedules     MaintenanceSchedule[]
+  maintenanceInterventions MaintenanceIntervention[]
+
+  @@map("maintenance_types")
+}
+
+model DocumentType {
+  id        Int        @id @default(autoincrement())
+  uuid      String     @unique @default(uuid()) @db.Char(36)
+  name      String     @unique @db.VarChar(50)
+  status    Boolean    @default(true)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @default(now()) @map("updated_at")
+  createdBy String?    @map("created_by") @db.VarChar(36)
+  updatedBy String?    @map("updated_by") @db.VarChar(36)
+  documents Document[]
+
+  @@map("document_types")
+}
+
+model CostType {
+  id        Int      @id @default(autoincrement())
+  uuid      String   @unique @default(uuid()) @db.Char(36)
+  name      String   @unique @db.VarChar(50)
+  status    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+  createdBy String?  @map("created_by") @db.VarChar(36)
+  updatedBy String?  @map("updated_by") @db.VarChar(36)
+
+  @@map("cost_types")
+}
+
+model Document {
+  id               Int          @id @default(autoincrement())
+  uuid             String       @unique @default(uuid()) @db.Char(36)
+  vehicleUuid      String?      @map("vehicle_uuid") @db.Char(36)
+  vehicle          Vehicle?     @relation(fields: [vehicleUuid], references: [uuid], onDelete: Cascade)
+  title            String       @db.VarChar(100)
+  documentTypeUuid String       @map("document_type_uuid") @db.Char(36)
+  documentType     DocumentType @relation(fields: [documentTypeUuid], references: [uuid], onDelete: Restrict)
+  fileOriginalName String?      @map("file_original_name") @db.VarChar(255)
+  fileId           String?      @unique @map("file_id") @db.VarChar(255)
+  issueDate        DateTime?    @map("issue_date")
+  expiryDate       DateTime?    @map("expiry_date")
+  alertThreshold   Int?         @default(7) @map("alert_threshold") //nbre days before nextRenewDate
+  notes            String?      @db.VarChar(500)
+  status           Boolean      @default(true)
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @default(now()) @map("updated_at")
+  createdBy        String?      @map("created_by") @db.VarChar(36)
+  updatedBy        String?      @map("updated_by") @db.VarChar(36)
+
+  @@unique([vehicleUuid, title])
+  @@map("documents")
+}
+
+model MaintenanceSchedule {
+  id                       Int                       @id @default(autoincrement())
+  uuid                     String                    @unique @default(uuid()) @db.Char(36)
+  reference                String?                   @db.Char(50)
+  vehicleUuid              String                    @map("vehicle_uuid") @db.Char(36)
+  vehicle                  Vehicle                   @relation(fields: [vehicleUuid], references: [uuid], onDelete: Cascade)
+  maintenanceTypeUuid      String                    @map("maintenance_type_uuid") @db.Char(36)
+  maintenanceType          MaintenanceType           @relation(fields: [maintenanceTypeUuid], references: [uuid], onDelete: Restrict)
+  status                   Boolean                   @default(true)
+  renewFrequency           Int                       @map("renew_frequency")
+  lastMaintenanceDate      DateTime?                 @map("last_maintenance_date")
+  nextMaintenanceDate      DateTime?                 @map("next_maintenance_date")
+  alertThreshold           Int                       @default(7) @map("alert_threshold")
+  lastAlertDate            DateTime?                 @map("last_alert_date")
+  nextAlertDate            DateTime?                 @map("next_alert_date")
+  createdAt                DateTime                  @default(now()) @map("created_at")
+  updatedAt                DateTime                  @default(now()) @map("updated_at")
+  createdBy                String?                   @map("created_by") @db.VarChar(36)
+  updatedBy                String?                   @map("updated_by") @db.VarChar(36)
+  maintenanceInterventions MaintenanceIntervention[]
+
+  @@unique([vehicleUuid, maintenanceTypeUuid])
+  @@map("maintenance_schedules")
+}
+
+model MaintenanceIntervention {
+  id                      Int                  @id @default(autoincrement())
+  uuid                    String               @unique @default(uuid()) @db.Char(36)
+  reference               String?              @db.Char(100)
+  maintenanceScheduleUuid String?              @map("preventive_maintenance_uuid") @db.Char(36)
+  maintenanceSchedule     MaintenanceSchedule? @relation(fields: [maintenanceScheduleUuid], references: [uuid], onDelete: Restrict)
+  vehicleUuid             String               @map("vehicle_uuid") @db.Char(36)
+  vehicle                 Vehicle              @relation(fields: [vehicleUuid], references: [uuid], onDelete: Cascade)
+  maintenanceTypeUuid     String               @map("maintenance_type_uuid") @db.Char(36)
+  maintenanceType         MaintenanceType      @relation(fields: [maintenanceTypeUuid], references: [uuid], onDelete: Restrict)
+  maintenanceDate         DateTime             @map("maintenance_date")
+  description             String?              @db.VarChar(500)
+  createdAt               DateTime             @default(now()) @map("created_at")
+  updatedAt               DateTime             @default(now()) @map("updated_at")
+  createdBy               String?              @map("created_by") @db.VarChar(36)
+  updatedBy               String?              @map("updated_by") @db.VarChar(36)
+
+  @@map("mainenance_interventions")
+}
+
+model Region {
+  id                Int                @id @default(autoincrement())
+  uuid              String             @unique @default(uuid()) @db.Char(36)
+  name              String             @unique @db.VarChar(100)
+  latitude          Float?
+  longitude         Float?
+  status            Boolean            @default(true)
+  departments       Department[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  createdBy         String?            @map("created_by") @db.VarChar(36)
+  updatedBy         String?            @map("updated_by") @db.VarChar(36)
+  municipalities    Municipality[]
+  organizationUnits OrganizationUnit[]
+  Mission           Mission[]
+
+  @@map("regions")
+}
+
+model Department {
+  id                Int                @id @default(autoincrement())
+  uuid              String             @unique @default(uuid()) @db.Char(36)
+  name              String             @db.VarChar(100)
+  latitude          Float?
+  longitude         Float?
+  status            Boolean            @default(true)
+  regionUuid        String             @map("region_uuid") @db.Char(36)
+  region            Region             @relation(fields: [regionUuid], references: [uuid], onDelete: Restrict)
+  municipalities    Municipality[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  createdBy         String?            @map("created_by") @db.VarChar(36)
+  updatedBy         String?            @map("updated_by") @db.VarChar(36)
+  organizationUnits OrganizationUnit[]
+  Mission           Mission[]
+
+  @@unique([name, regionUuid])
+  @@map("departments")
+}
+
+model Municipality {
+  id                Int                @id @default(autoincrement())
+  uuid              String             @unique @default(uuid()) @db.Char(36)
+  name              String             @db.VarChar(100)
+  latitude          Float?
+  longitude         Float?
+  status            Boolean            @default(true)
+  departmentUuid    String             @map("department_uuid") @db.Char(36)
+  department        Department         @relation(fields: [departmentUuid], references: [uuid], onDelete: Restrict)
+  regionUuid        String             @map("region_uuid") @db.Char(36)
+  region            Region             @relation(fields: [regionUuid], references: [uuid], onDelete: Restrict)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  createdBy         String?            @map("created_by") @db.VarChar(36)
+  updatedBy         String?            @map("updated_by") @db.VarChar(36)
+  organizationUnits OrganizationUnit[]
+  Mission           Mission[]
+
+  @@unique([name, departmentUuid, regionUuid])
+  @@map("municipalities")
+}
+
+enum MissionType {
+  INTERNAL
+  EXTERNAL
+}
+
+enum MissionStatus {
+  InInitialization
+  Refused
+  InProgramming
+  Validated
+  InProgress
+  Completed
+}
+
+model Mission {
+  id                   Int                  @id @default(autoincrement())
+  uuid                 String               @unique @default(uuid()) @db.Char(36)
+  objective            String               @db.VarChar(255)
+  description          String               @db.Text
+  startDate            DateTime             @map("start_date")
+  endDate              DateTime             @map("end_date")
+  days                 Int
+  organizationUnitUuid String               @map("organization_unit_uuid") @db.Char(36)
+  organizationUnit     OrganizationUnit     @relation(fields: [organizationUnitUuid], references: [uuid], onDelete: Restrict)
+  chiefUuid            String               @map("chief_uuid") @db.Char(36)
+  chief                Employee             @relation("ChiefMission", fields: [chiefUuid], references: [uuid], onDelete: Restrict)
+  missionType          MissionType          @map("mission_type")
+  regionUuid           String?              @map("region_uuid") @db.Char(36)
+  region               Region?              @relation(fields: [regionUuid], references: [uuid], onDelete: Restrict)
+  departmentUuid       String?              @map("department_uuid") @db.Char(36)
+  department           Department?          @relation(fields: [departmentUuid], references: [uuid], onDelete: Restrict)
+  municipalityUuid     String?              @map("municipality_uuid") @db.Char(36)
+  municipality         Municipality?        @relation(fields: [municipalityUuid], references: [uuid], onDelete: Restrict)
+  country              String?              @db.VarChar(100)
+  status               MissionStatus        @default(InInitialization)
+  isArchived           Boolean              @default(false) @map("is_archived")
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  missionParticipants  MissionParticipant[]
+  missionVehicles      MissionVehicle[]
+  missionFuels         MissionFuel[]
+}
+
+model MissionParticipant {
+  id           Int      @id @default(autoincrement())
+  missionUuid  String   @map("mission_uuid") @db.Char(36)
+  mission      Mission  @relation(fields: [missionUuid], references: [uuid], onDelete: Cascade)
+  employeeUuid String   @map("employee_uuid") @db.Char(36)
+  employee     Employee @relation(fields: [employeeUuid], references: [uuid], onDelete: Cascade)
+  missionFee   Float    @map("unit_price")
+
+  @@unique([missionUuid, employeeUuid])
+}
+
+model MissionVehicle {
+  id          Int     @id @default(autoincrement())
+  missionUuid String  @map("mission_uuid") @db.Char(36)
+  mission     Mission @relation(fields: [missionUuid], references: [uuid], onDelete: Cascade)
+  vehicleUuid String  @map("vehicle_uuid") @db.Char(36)
+  vehicle     Vehicle @relation(fields: [vehicleUuid], references: [uuid], onDelete: Cascade)
+
+  @@unique([missionUuid, vehicleUuid])
+}
+
+model MissionFuel {
+  id           Int      @id @default(autoincrement())
+  missionUuid  String   @map("mission_uuid") @db.Char(36)
+  mission      Mission  @relation(fields: [missionUuid], references: [uuid], onDelete: Cascade)
+  fuelTypeUuid String   @map("fuel_type_uuid") @db.Char(36)
+  fuelType     FuelType @relation(fields: [fuelTypeUuid], references: [uuid], onDelete: Cascade)
+  quantity     Float    @map("quantity")
+  unitPrice    Float    @map("unit_price")
+}
+
+model VehicleType {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid()) @db.Char(36)
+  name      String    @db.VarChar(50)
+  status    Boolean   @default(true)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @map("updated_at")
+  createdBy String?   @map("created_by") @db.VarChar(36)
+  updatedBy String?   @map("updated_by") @db.VarChar(36)
+  vehicles  Vehicle[]
+
+  @@index([uuid])
+  @@map("vehicle_types")
+}
+
+model FundingSource {
+  id        Int       @id @default(autoincrement())
+  uuid      String    @unique @default(uuid()) @db.Char(36)
+  name      String    @unique @db.VarChar(100)
+  status    Boolean   @default(true)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @default(now()) @map("updated_at")
+  createdBy String?   @map("created_by") @db.VarChar(36)
+  updatedBy String?   @map("updated_by") @db.VarChar(36)
+  Vehicle   Vehicle[]
+
+  @@index([uuid])
+  @@map("funding_sources")
+}

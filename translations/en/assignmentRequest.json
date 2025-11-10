@@ -1,0 +1,36 @@
+{
+ "create_success": "La demande d'affectation a été créée avec succès.",
+ "update_success": "La demande d'affectation a été mise à jour avec succès.",
+ "update_status_success": "Le statut de la demande d'affectation a été mis à jour avec succès.",
+ "validation": {
+  "employee": {
+   "required": "L'employé est requis.",
+   "not_found": "L'identifiant de l'employé est introuvable."
+  },
+  "vehicle": {
+   "required": "Le véhicule est requis.",
+   "not_found": "L'identifiant du véhicule est introuvable."
+  },
+  "start_date": {
+   "invalid": "La date de début est invalide."
+  },
+  "end_date": {
+   "invalid": "La date de fin est invalide.",
+   "before_start_date": "La date de fin doit être postérieure à la date de début."
+  },
+  "reason": {
+   "max_length": "La raison ne peut pas dépasser 255 caractères."
+  },
+  "request_date": {
+   "required": "La date de la demande est requise.",
+   "invalid": "La date de la demande est invalide."
+  },
+  "param_id": {
+   "invalid": "L'ID de la demande est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des demandes à supprimer sont requis.",
+   "invalid": "Le format des ID des demandes à supprimer est invalide."
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "create_success": "L'employé a été créé avec succès.",
+ "update_success": "L'employé a été mis à jour avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom de l'employé est requis.",
+   "max_length": "Le nom de l'employé ne doit pas dépasser 100 caractères."
+  },
+  "email": {
+   "required": "L'adresse e-mail de l'employé est requise.",
+   "invalid": "L'adresse e-mail de l'employé est invalide.",
+   "max_length": "L'adresse e-mail de l'employé ne doit pas dépasser 100 caractères.",
+   "exists": "L'adresse e-mail de l'employé est déjà utilisée.",
+   "not_found": "Adresse e-mail de l'employé introuvable."
+  },
+  "phone": {
+   "required": "Le numéro de téléphone de l'employé est requis.",
+   "max_length": "Le numéro de téléphone de l'employé ne doit pas dépasser 20 caractères.",
+   "exists": "Le numéro de téléphone de l'employé est déjà utilisé."
+  },
+  "lang": {
+   "required": "La langue de l'employé est requise.",
+   "not_found": "La langue spécifiée pour l'employé est introuvable."
+  },
+  "role": {
+   "required": "Le rôle de l'employé est requis.",
+   "not_found": "Le rôle spécifié pour l'employé n'a pas été trouvé."
+  },
+  "organization_unit_uuid": {
+   "required": "L'unité organisationnelle de l'employé est requise.",
+   "invalid": "L'identifiant de l'unité organisationnelle est invalide.",
+   "not_found": "L'unité organisationnelle spécifiée pour l'employé est introuvable."
+  },
+  "password": {
+   "min_length": "Le mot de passe de l'employé doit contenir au moins 6 caractères."
+  },
+  "password_confirm": {
+   "required": "La confirmation du mot de passe de l'employé est requise.",
+   "min_length": "La confirmation du mot de passe de l'employé doit contenir au moins 6 caractères.",
+   "not_match": "Les mots de passe de l'employé ne correspondent pas."
+  },
+  "floor": {
+   "max_length": "Le nom de l'étage ne doit pas dépasser 50 caractères."
+  },
+  "office": {
+   "max_length": "Le numéro du bureau ne doit pas dépasser 20 caractères."
+  },
+  "job_title": {
+   "max_length": "Le titre du poste ne doit pas dépasser 50 caractères."
+  }
+ }
+}

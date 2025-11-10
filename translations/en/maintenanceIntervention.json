@@ -1,0 +1,36 @@
+{
+ "create_success": "L'intervention de maintenance a été créé avec succès.",
+ "update_success": "L'intervention de maintenance a été mis à jour avec succès.",
+ "validation": {
+  "preventive_maintenance": {
+   "required": "L'identifiant de la maintenance préventive est requis.",
+   "not_found": "La maintenance préventive spécifiée est introuvable."
+  },
+  "vehicle": {
+   "required": "L'identifiant du véhicule est requis.",
+   "not_found": "Le véhicule spécifié est introuvable."
+  },
+  "maintenance_type": {
+   "required": "Le type de maintenance est requis.",
+   "not_found": "Le type de maintenance spécifié est introuvable."
+  },
+  "maintenance_date": {
+   "required": "La date de maintenance est requise.",
+   "invalid": "La date de maintenance est invalide."
+  },
+  "cost": {
+   "required": "Le coût de la maintenance est requis.",
+   "invalid": "Le coût de la maintenance est invalide. Il doit être un nombre positif."
+  },
+  "description": {
+   "max_length": "La description ne peut pas dépasser 255 caractères."
+  },
+  "param_id": {
+   "invalid": "L'ID de l'intervention de maintenance est invalide."
+  },
+  "delete_ids": {
+   "required": "Les identifiants des interventions de maintenance à supprimer sont requis.",
+   "invalid": "Le format des identifiants des interventions de maintenance est invalide."
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+    "create_success": "Le fournisseur a été créé avec succès.",
+    "update_success": "Le fournisseur a été modifié avec succès.",
+    "validation": {
+     "name": {
+      "required": "Le nom du fournisseur est requis.",
+      "max_length": "Le nom du fournisseur ne peut pas dépasser 100 caractères.",
+      "exists": "Un fournisseur avec ce nom existe déjà."
+     },
+     "tax_id": {
+      "required": "Le numéro fiscal du fournisseur est requis.",
+      "max_length": "Le numéro fiscal du fournisseur ne peut pas dépasser 50 caractères.",
+      "invalid": "Le format du numéro fiscal du fournisseur est invalide."
+     },
+     "email": {
+      "required": "L'adresse e-mail du fournisseur est requise.",
+      "invalid": "Le format de l'adresse e-mail du fournisseur est invalide.",
+      "max_length": "L'adresse e-mail du fournisseur ne peut pas dépasser 100 caractères."
+     },
+     "phone": {
+      "required": "Le numéro de téléphone du fournisseur est requis.",
+      "invalid": "Le format du numéro de téléphone du fournisseur est invalide.",
+      "max_length": "Le numéro de téléphone du fournisseur ne peut pas dépasser 20 caractères."
+     },
+     "address": {
+      "required": "L'adresse du fournisseur est requise.",
+      "max_length": "L'adresse du fournisseur ne peut pas dépasser 255 caractères."
+     },
+     "param_id": {
+      "invalid": "L'ID du fournisseur est invalide."
+     },
+     "delete_ids": {
+      "required": "Les ID des fournisseurs à supprimer sont requis.",
+      "invalid": "Le format des ID des fournisseurs à supprimer est invalide."
+     }
+    }
+   }
+   

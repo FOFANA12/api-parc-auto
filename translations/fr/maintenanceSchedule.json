@@ -1,0 +1,38 @@
+{
+    "create_success": "Le planning de maintenance a été créé avec succès.",
+    "update_success": "Le planning de maintenance a été mis à jour avec succès.",
+    "validation": {
+      "equipment": {
+        "required": "L'identifiant de l'équipement est requis.",
+        "not_found": "L'identifiant de l'équipement spécifié est introuvable."
+      },
+      "maintenance_type": {
+        "required": "Le type de maintenance est requis.",
+        "not_found": "Le type de maintenance n'a pas été trouvé."
+      },
+      "renew_frequency": {
+        "required": "La fréquence de renouvellement est requise.",
+        "invalid": "La fréquence de renouvellement est invalide. Elle doit être un entier supérieur ou égal à 1."
+      },
+      "alert_threshold": {
+        "required": "Le seuil d'alerte est requis.",
+        "invalid": "Le seuil d'alerte est invalide. Il doit être un entier supérieur ou égal à 0."
+      },
+      "last_maintenance_date": {
+        "invalid": "La date de la dernière maintenance est invalide."
+      },
+      "next_maintenance_date": {
+        "invalid": "La date de la prochaine maintenance est invalide.",
+        "before_last_maintenance_date": "La date de la prochaine maintenance doit être postérieure à la date de la dernière maintenance."
+      },
+      "duplicate": "Un planning de maintenance avec le même équipement et le même type de maintenance existe déjà.",
+      "param_id": {
+        "invalid": "L'ID du planning de maintenance est invalide."
+      },
+      "delete_ids": {
+        "required": "Les ID des plannings de maintenance à supprimer sont requis.",
+        "invalid": "Le format des ID des plannings de maintenance à supprimer est invalide."
+      }
+    }
+  }
+  

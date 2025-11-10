@@ -1,0 +1,22 @@
+{
+ "create_success": "Le modèle de véhicule a été créé avec succès.",
+ "update_success": "Le modèle de véhicule a été modifié avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom du modèle de véhicule est requis.",
+   "max_length": "Le nom du modèle de véhicule ne peut pas dépasser 50 caractères.",
+   "exists": "Un modèle de véhicule avec ce nom existe déjà pour cette marque."
+  },
+  "brand": {
+   "required": "La marque du véhicule est requise.",
+   "not_found": "La marque du véhicule n'a pas été trouvée."
+  },
+  "param_id": {
+   "invalid": "L'ID du modèle de véhicule est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des modèles de véhicule à supprimer sont requis.",
+   "invalid": "Le format des ID des modèles de véhicule à supprimer est invalide."
+  }
+ }
+}

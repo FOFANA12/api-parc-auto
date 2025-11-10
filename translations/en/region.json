@@ -1,0 +1,24 @@
+{
+ "create_success": "La région a été créée avec succès.",
+ "update_success": "La région a été modifiée avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom de la région est requis.",
+   "max_length": "Le nom de la région ne peut pas dépasser 100 caractères.",
+   "exists": "Une région avec ce nom existe déjà."
+  },
+  "latitude": {
+   "invalid": "La latitude n'est pas valide."
+  },
+  "longitude": {
+   "invalid": "La longitude n'est pas valide."
+  },
+  "param_id": {
+   "invalid": "L'ID de la région est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des régions à supprimer sont requis.",
+   "invalid": "Le format des ID des régions à supprimer est invalide."
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "create_success": "Le type de véhicle a été créé avec succès.",
+ "update_success": "Le type de véhicle a été modifié avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom du type véhicule est requis.",
+   "max_length": "Le nom du type véhicule ne peut pas dépasser 50 caractères.",
+   "exists": "Un type de véhicule avec ce nom existe déjà."
+  },
+  "param_id": {
+   "invalid": "L'ID du type de véhicule est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des types de véhicule à supprimer sont requis.",
+   "invalid": "Le format des ID des types de véhicule à supprimer est invalide."
+  }
+ }
+}

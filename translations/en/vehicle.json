@@ -1,0 +1,74 @@
+{
+ "create_success": "Le véhicule a été créé avec succès.",
+ "update_success": "Le véhicule a été modifié avec succès.",
+ "validation": {
+  "brand": {
+   "required": "La marque du véhicule est requise.",
+   "not_found": "La marque du véhicule n'a pas été trouvée."
+  },
+  "model": {
+   "required": "Le modèle du véhicule est requis.",
+   "not_found": "Le modèle du véhicule n'a pas été trouvé."
+  },
+  "fuel_type": {
+   "required": "Le type de carburant est requis.",
+   "not_found": "Le type de carburant n'a pas été trouvé."
+  },
+  "vehicle_type": {
+   "required": "Le type de véhicule est requis.",
+   "not_found": "Le type de véhicule n'a pas été trouvé."
+  },
+  "funding_source": {
+   "required": "La source de financement est requise.",
+   "not_found": "La source de financement n'a pas été trouvée."
+  },
+  "year": {
+   "required": "L'année du véhicule est requise.",
+   "invalid": "L'année du véhicule est invalide."
+  },
+  "state": {
+   "required": "L'état du véhicule est requis.",
+   "not_found": "L'état spécifié pour le véhicule est introuvable."
+  },
+  "supplier": {
+   "required": "Le fournisseur du véhicule est requis.",
+   "not_found": "Le fournisseur spécifié pour le véhicule est introuvable."
+  },
+  "license_plate": {
+   "required": "La plaque d'immatriculation est requise.",
+   "max_length": "La plaque d'immatriculation ne peut pas dépasser 20 caractères.",
+   "exists": "Un véhicule avec cette plaque d'immatriculation existe déjà."
+  },
+  "vin": {
+   "required": "Le numéro de châssis (VIN) est requis.",
+   "max_length": "Le numéro de châssis (VIN) ne peut pas dépasser 17 caractères.",
+   "exists": "Un véhicule avec ce numéro de châssis (VIN) existe déjà."
+  },
+  "mileage": {
+   "required": "Le kilométrage est requis.",
+   "invalid": "Le kilométrage doit être un nombre entier positif."
+  },
+  "acquisition_date": {
+   "required": "La date d'acquisition est requise.",
+   "invalid": "La date d'acquisition est invalide."
+  },
+  "organization_unit": {
+   "not_found": "L'unité organisationnelle du véhicule est introuvable."
+  },
+  "status": {
+   "required": "Le status est requis.",
+   "not_found": "Le status spécifiée est introuvable."
+  },
+  "technical_sheet": {
+   "invalid_format": "Ce format n'est pas accepté les format acceptés sont {{format}}.",
+   "max_size": "Le fichier ne doit pas dépasser 5MB."
+  },
+  "param_id": {
+   "invalid": "L'ID du véhicule est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des véhicules à supprimer sont requis.",
+   "invalid": "Le format des ID des véhicules à supprimer est invalide."
+  }
+ }
+}

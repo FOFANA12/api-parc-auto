@@ -1,0 +1,18 @@
+{
+ "create_success": "La source de financement a été créée avec succès.",
+ "update_success": "La source de financement a été modifiée avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom de la source de financement est requis.",
+   "max_length": "Le nom de la source de financement ne peut pas dépasser 50 caractères.",
+   "exists": "Une source de financement avec ce nom existe déjà."
+  },
+  "param_id": {
+   "invalid": "L'ID de la source de financement est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des sources de financement à supprimer sont requis.",
+   "invalid": "Le format des ID des sources de financement à supprimer est invalide."
+  }
+ }
+}

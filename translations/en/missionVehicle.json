@@ -1,0 +1,21 @@
+{
+ "create_success": "L'enregistrement s'est terminé avec succès.",
+ "update_success": "Le véhicule de la mission a été mis à jour avec succès.",
+ "validation": {
+  "items": {
+   "required": "Au moins un véhicle requis.",
+   "uuid": {
+    "required": "L'identifiant du véhicule est requis. Ligne {{line}}.",
+    "not_found": "L'identifiant du véhicule spécifié n'existe. Ligne {{line}}."
+   }
+  },
+  "param_id": {
+   "invalid": "L'ID du véhicule fourni est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des véhicules à supprimer sont requis.",
+   "invalid": "Le format des ID des véhicules à supprimer est invalide.",
+   "not_found": "Certains des ID des véhicules à supprimer sont introuvables."
+  }
+ }
+}

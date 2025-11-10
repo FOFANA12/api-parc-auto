@@ -1,0 +1,60 @@
+{
+ "create_success": "La mission a été créée avec succès.",
+ "update_success": "La mission a été mise à jour avec succès.",
+ "update_status_success": "Le statut a été mis à jour avec succès.",
+ "validation": {
+  "objective": {
+   "required": "L'objectif est obligatoire.",
+   "max_length": "L'objectif ne doit pas dépasser 100 caractères."
+  },
+  "description": {
+   "required": "La description est obligatoire.",
+   "max_length": "La description ne doit pas dépasser 500 caractères."
+  },
+  "start_date": {
+   "required": "La date de début est obligatoire.",
+   "invalid": "La date de début est invalide. Elle doit être au format ISO8601."
+  },
+  "end_date": {
+   "required": "La date de fin est obligatoire.",
+   "invalid": "La date de fin est invalide. Elle doit être au format ISO8601.",
+   "before_start_date": "La date de fin doit être postérieure à la date de début.",
+   "less_than_one_day": "La date de fin doit être au moins un jour après la date de début."
+  },
+  "chief": {
+   "required": "Le chef de mission est obligatoire.",
+   "not_found": "Le chef de mission spécifié est introuvable."
+  },
+  "mission_type": {
+   "required": "Le type de mission est obligatoire.",
+   "invalid": "Le type de mission spécifié est invalide."
+  },
+  "organization_unit": {
+   "required": "L'unité organisationnelle est obligatoire.",
+   "not_found": "L'unité organisationnelle spécifiée est introuvable."
+  },
+  "region": {
+   "required": "La région est obligatoire pour une mission interne.",
+   "not_found": "La région spécifiée est introuvable."
+  },
+  "department": {
+   "required": "Le département est obligatoire pour une mission interne.",
+   "not_found": "Le département spécifié est introuvable."
+  },
+  "municipality": {
+   "required": "La commune est obligatoire pour une mission interne.",
+   "not_found": "La commune spécifiée est introuvable."
+  },
+  "country": {
+   "required": "Le pays est obligatoire pour une mission externe.",
+   "max_length": "Le nom du pays ne doit pas dépasser 500 caractères."
+  },
+  "param_id": {
+   "invalid": "L'ID de la mission est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des missions à supprimer sont requis.",
+   "invalid": "Le format des ID des missions à supprimer est invalide."
+  }
+ }
+}

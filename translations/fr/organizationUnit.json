@@ -1,0 +1,36 @@
+{
+ "create_success": "L'unité organisationnelle a été créée avec succès.",
+ "update_success": "L'unité organisationnelle a été modifiée avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom de l'unité organisationnelle est requis.",
+   "max_length": "Le nom de l'unité organisationnelle ne peut pas dépasser 100 caractères.",
+   "exists": "Ce nom existe déjà."
+  },
+  "abbreviation": {
+   "required": "L'abbreviation de l'unité organisationnelle est requis.",
+   "max_length": "L'abbreviation de l'unité organisationnelle ne peut pas dépasser 100 caractères.",
+   "exists": "Cette abbreviation existe déjà."
+  },
+  "parent": {
+   "not_found": "L'unité organisationnelle parente n'a pas été trouvée.",
+   "invalid": "L'unité organisationnelle parente est invalide."
+  },
+  "region": {
+   "not_found": "La région spécifiée est introuvable."
+  },
+  "department": {
+   "not_found": "Le département spécifié est introuvable."
+  },
+  "municipality": {
+   "not_found": "La commune spécifiée est introuvable."
+  },
+  "param_id": {
+   "invalid": "L'ID de l'unité organisationnelle est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des unités organisationnelles à supprimer sont requis.",
+   "invalid": "Le format des ID des unités organisationnelles à supprimer est invalide."
+  }
+ }
+}

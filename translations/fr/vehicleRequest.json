@@ -1,0 +1,38 @@
+{
+ "create_success": "La demande de véhicule a été créée avec succès.",
+ "update_success": "La demande de véhicule a été mise à jour avec succès.",
+ "change_status_success": "Le statut a été mis à jour avec succès.",
+ "validation": {
+  "employee": {
+   "required": "L'employé est requis.",
+   "not_found": "L'employé n'a pas été trouvé."
+  },
+  "vehicle": {
+   "required": "Le véhicule est requis.",
+   "not_found": "Le véhicule n'a pas été trouvé."
+  },
+  "start_date": {
+   "required": "La date de début est requise.",
+   "invalid": "La date de début est invalide."
+  },
+  "end_date": {
+   "required": "La date de fin est requise.",
+   "invalid": "La date de fin est invalide.",
+   "before_start_date": "La date de fin doit être postérieure à la date de début."
+  },
+  "reason": {
+   "max_length": "La raison ne peut pas dépasser 255 caractères."
+  },
+  "status": {
+   "required": "Le statut est requis.",
+   "not_found": "Le statut fourni n'est pas valide."
+  },
+  "param_id": {
+   "invalid": "L'ID de la demande est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des demandes à supprimer sont requis.",
+   "invalid": "Le format des ID des demandes à supprimer est invalide."
+  }
+ }
+}

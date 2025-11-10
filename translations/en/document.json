@@ -1,0 +1,43 @@
+{
+ "create_success": "Le document a été créé avec succès.",
+ "update_success": "Le document a été mis à jour avec succès.",
+ "validation": {
+  "title": {
+   "required": "Le titre du document est requis.",
+   "max_length": "Le titre du document ne doit pas dépasser 100 caractères.",
+   "exists": "Un document avec le même titre et véhicule existe déjà."
+  },
+  "vehicle": {
+   "required": "L'identifiant du véhicule est requis.",
+   "not_found": "L'identifiant du véhicule spécifié est introuvable."
+  },
+  "document_type": {
+   "required": "Le type de document est requis.",
+   "not_found": "Le type de document n'a pas été trouvé."
+  },
+  "alert_threshold": {
+   "invalid": "Le seuil d'alerte est invalide. Il doit être un entier supérieur ou égal à 0."
+  },
+  "issue_date": {
+   "invalid": "La date d'émission est invalide. Veuillez fournir une date au format ISO 8601."
+  },
+  "expiry_date": {
+   "invalid": "La date d'expiration est invalide. Veuillez fournir une date au format ISO 8601.",
+   "before_issue_date": "La date d'expiration doit être postérieure ou égale à la date d'émission."
+  },
+  "notes": {
+   "max_length": "Les notes ne doivent pas dépasser 255 caractères."
+  },
+  "document_file": {
+   "invalid_format": "Ce format n'est pas accepté les format acceptés sont {{format}}.",
+   "max_size": "Le fichier ne doit pas dépasser 2MB."
+  },
+  "param_id": {
+   "invalid": "L'ID du document est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des documents à supprimer sont requis.",
+   "invalid": "Le format des ID des documents à supprimer est invalide."
+  }
+ }
+}

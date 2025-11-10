@@ -1,0 +1,4 @@
+{
+ "welcome_new_registration": "Bienvenue sur {{appname}}, Votre mot de passe est : {{pass}}. Ne le partagez pas.",
+ "reset_password": "Votre code de réinitialisation est {{token}}. Ne le partagez pas."
+}

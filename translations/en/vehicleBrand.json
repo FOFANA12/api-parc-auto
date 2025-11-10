@@ -1,0 +1,19 @@
+{
+    "create_success": "La marque de véhicule a été créée avec succès.",
+    "update_success": "La marque de véhicule a été modifiée avec succès.",
+    "validation": {
+     "name": {
+      "required": "Le nom marque de véhicule est requis.",
+      "max_length": "Le nom marque de véhicule ne peut pas dépasser 50 caractères.",
+      "exists": "Une marque de véhicule avec ce nom existe déjà."
+     },
+     "param_id": {
+      "invalid": "L'ID marque de véhicule est invalide."
+     },
+     "delete_ids": {
+      "required": "Les ID des marques de véhicule à supprimer sont requis.",
+      "invalid": "Le format des ID des marques de véhicule à supprimer est invalide."
+     }
+    }
+   }
+   

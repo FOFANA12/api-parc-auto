@@ -1,0 +1,22 @@
+{
+ "create_success": "L'état du véhicule a été créé avec succès.",
+ "update_success": "L'état du véhicule a été modifié avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom de l'état du véhicule est requis.",
+   "max_length": "Le nom de l'état du véhicule ne peut pas dépasser 50 caractères.",
+   "exists": "Un état du véhicule avec ce nom existe déjà."
+  },
+  "color_code": {
+   "required": "Le code couleur de l'état du véhicule est requis.",
+   "invalid": "Le format du code couleur de l'état du véhicule est invalide."
+  },
+  "param_id": {
+   "invalid": "L'ID de l'état du véhicule est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des états du véhicule à supprimer sont requis.",
+   "invalid": "Le format des ID des états du véhicule à supprimer est invalide."
+  }
+ }
+}
